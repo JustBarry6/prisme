@@ -1,0 +1,18 @@
+# Values for tests. Infrastructure (database) is provided by Testcontainers through @ServiceConnection,
+# external systems (Keycloak, Ollama) are never called by the tests.
+POSTGRES_HOST: localhost
+POSTGRES_PORT: 5432
+POSTGRES_DB: claims
+POSTGRES_USER: claims
+POSTGRES_PASSWORD: test
+OIDC_ISSUER_URI: http://localhost/realms/test
+OIDC_JWK_SET_URI: http://localhost/realms/test/protocol/openid-connect/certs
+OIDC_AUDIENCE: claims-api
+KEYCLOAK_BASE_URL: http://localhost
+KEYCLOAK_ADMIN_CLIENT_SECRET: test
+BACKEND_PORT: 0
+DOCUMENT_STORAGE_PATH: target/test-documents
+SENIOR_APPROVAL_THRESHOLD: 10000
+OLLAMA_BASE_URL: http://localhost:11434
+OLLAMA_MODEL: test-model
+CURRENCY: EUR
