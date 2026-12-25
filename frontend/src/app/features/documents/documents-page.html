@@ -1,0 +1,55 @@
+<div class="stack">
+  <app-section-card
+    icon="upload_file"
+    title="Ajouter des documents"
+    subtitle="Photos, factures, procès-verbaux"
+  >
+    <app-file-dropzone
+      [acceptedContentTypes]="limits.acceptedContentTypes"
+      [maxFileSizeBytes]="limits.maxFileSizeBytes"
+      [disabled]="uploading() !== null"
+      (filesSelected)="upload($event)"
+    />
+    @if (uploading(); as fileName) {
+      <div class="uploading enter-fade">
+        <span>Envoi de {{ fileName }}</span>
+        <mat-progress-bar mode="indeterminate" />
+      </div>
+    }
+  </app-section-card>
+
+  <app-section-card icon="folder" title="Documents joints" [staggerIndex]="1">
+    @if (documents.value(); as list) {
+      @if (list.length === 0) {
+        <app-empty-state icon="draft" message="Aucun document joint pour le moment." />
+      } @else {
+        <ul class="grid-auto">
+          @for (document of list; track document.id; let index = $index) {
+            <li class="document interactive enter-scale" [style.--stagger-index]="index">
+              <span class="file-icon" aria-hidden="true">
+                <mat-icon>{{ icon(document) }}</mat-icon>
+              </span>
+              <div class="meta">
+                <span class="name" [matTooltip]="document.fileName">{{ document.fileName }}</span>
+                <span class="details">
+                  {{ document.sizeBytes | fileSize }} ·
+                  {{ document.uploadedAt | date: 'mediumDate' }}
+                </span>
+              </div>
+              <button
+                mat-icon-button
+                type="button"
+                (click)="download(document)"
+                [attr.aria-label]="'Télécharger ' + document.fileName"
+              >
+                <mat-icon>download</mat-icon>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    } @else if (documents.isLoading()) {
+      <app-loading-state />
+    }
+  </app-section-card>
+</div>

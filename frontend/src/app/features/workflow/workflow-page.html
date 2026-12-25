@@ -1,0 +1,48 @@
+@if (workflow.value(); as workflow) {
+  <div class="stack">
+    <app-section-card icon="route" title="Avancement">
+      <app-status-chip sectionActions [status]="workflow.status" />
+      <app-status-journey [status]="workflow.status" [rejectedFrom]="rejectedFrom()" />
+    </app-section-card>
+
+    <div class="columns">
+      <app-section-card icon="badge" title="Traitement" [staggerIndex]="1">
+        <app-detail-list>
+          <app-detail-item label="Gestionnaire">
+            {{ workflow.assigneeName ?? 'Pas encore attribué' }}
+          </app-detail-item>
+          <app-detail-item label="Montant réclamé">{{
+            workflow.claimedAmount | money
+          }}</app-detail-item>
+          <app-detail-item label="Montant accordé">
+            {{ workflow.approvedAmount ? (workflow.approvedAmount | money) : '–' }}
+          </app-detail-item>
+        </app-detail-list>
+
+        @if (actions().length > 0) {
+          <div class="actions">
+            @for (available of actions(); track available.target; let index = $index) {
+              <button
+                mat-flat-button
+                class="action enter-scale"
+                [class.destructive]="available.action.destructive"
+                [style.--stagger-index]="index"
+                [disabled]="saving()"
+                (click)="start(available, workflow)"
+              >
+                <mat-icon>{{ available.action.icon }}</mat-icon>
+                {{ available.action.label }}
+              </button>
+            }
+          </div>
+        }
+      </app-section-card>
+
+      <app-section-card icon="history" title="Historique" [staggerIndex]="2">
+        <app-history-timeline [history]="workflow.history" />
+      </app-section-card>
+    </div>
+  </div>
+} @else if (workflow.isLoading()) {
+  <app-loading-state [lines]="6" />
+}

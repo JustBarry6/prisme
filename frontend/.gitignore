@@ -1,0 +1,13 @@
+# Build and test output
+/dist
+/out-tsc
+/coverage
+/test-results
+/playwright-report
+/.angular/cache
+
+# Dependencies
+/node_modules
+
+# Runtime configuration generated from the environment (see scripts/write-runtime-config.mjs)
+/public/config.json

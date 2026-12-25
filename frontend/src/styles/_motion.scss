@@ -1,0 +1,99 @@
+// Motion system. Elements opt in with Angular's native animate.enter, for example:
+//   <div animate.enter="enter-rise" [style.--stagger-index]="$index">
+// Every animation is disabled for users who prefer reduced motion.
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.enter-rise {
+  animation: rise-in var(--motion-medium) var(--motion-emphasized-decelerate) both;
+  animation-delay: calc(var(--stagger-index, 0) * var(--motion-stagger));
+}
+
+.enter-fade {
+  animation: fade-in var(--motion-medium) var(--motion-standard) both;
+}
+
+.enter-scale {
+  animation: scale-in var(--motion-medium) var(--motion-emphasized-decelerate) both;
+  animation-delay: calc(var(--stagger-index, 0) * var(--motion-stagger));
+}
+
+.leave-fade {
+  animation: fade-in var(--motion-short) var(--motion-standard) reverse both;
+}
+
+// Route changes cross-fade with a slight lift (router withViewTransitions)
+::view-transition-old(root) {
+  animation: fade-in var(--motion-short) var(--motion-standard) reverse both;
+}
+
+::view-transition-new(root) {
+  animation: rise-in var(--motion-medium) var(--motion-emphasized-decelerate) both;
+}
+
+// Micro interaction for clickable surfaces
+.interactive {
+  transition:
+    transform var(--motion-short) var(--motion-standard),
+    box-shadow var(--motion-short) var(--motion-standard),
+    background-color var(--motion-short) var(--motion-standard);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raised);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

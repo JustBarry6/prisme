@@ -1,0 +1,35 @@
+// Design tokens: the only place where spacing, shape, elevation and motion values are defined.
+// Colors and typography come from the Material 3 theme (--mat-sys-*).
+:root {
+  // Spacing scale (4px grid)
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  // Shape
+  --radius-sm: var(--mat-sys-corner-small);
+  --radius-md: var(--mat-sys-corner-medium);
+  --radius-lg: var(--mat-sys-corner-large);
+  --radius-pill: var(--mat-sys-corner-full);
+
+  // Elevation
+  --shadow-rest: 0 1px 2px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
+  --shadow-raised: 0 8px 24px color-mix(in srgb, var(--mat-sys-shadow) 14%, transparent);
+
+  // Motion (Material 3 durations and easing curves)
+  --motion-short: 150ms;
+  --motion-medium: 280ms;
+  --motion-long: 450ms;
+  --motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --motion-stagger: 45ms;
+
+  // Layout
+  --content-max-width: 1280px;
+  --sidenav-width: 248px;
+}

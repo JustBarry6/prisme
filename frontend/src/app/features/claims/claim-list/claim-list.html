@@ -1,0 +1,63 @@
+<app-page-header
+  icon="list_alt"
+  title="Sinistres"
+  subtitle="Tous les sinistres déclarés. Filtrez, triez et ouvrez un sinistre pour le traiter."
+/>
+
+<div class="stack">
+  <app-section-card icon="filter_list" title="Filtres">
+    <button sectionActions mat-button type="button" (click)="resetFilter()">
+      <mat-icon>restart_alt</mat-icon>
+      Réinitialiser
+    </button>
+    <form [formGroup]="filterForm" class="form-row">
+      <mat-form-field>
+        <mat-label>Statut</mat-label>
+        <mat-select formControlName="status">
+          <mat-option [value]="null">Tous</mat-option>
+          @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ status | claimStatusLabel }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Type</mat-label>
+        <mat-select formControlName="type">
+          <mat-option [value]="null">Tous</mat-option>
+          @for (type of types; track type) {
+            <mat-option [value]="type">{{ type | claimTypeLabel }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Déclaré entre</mat-label>
+        <mat-date-range-input [rangePicker]="submittedRange">
+          <input matStartDate formControlName="submittedFrom" placeholder="Du" />
+          <input matEndDate formControlName="submittedTo" placeholder="Au" />
+        </mat-date-range-input>
+        <mat-datepicker-toggle matIconSuffix [for]="submittedRange" />
+        <mat-date-range-picker #submittedRange />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Montant minimum</mat-label>
+        <input matInput type="number" min="0" formControlName="minAmount" />
+        <span matTextSuffix>{{ currency }}</span>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Montant maximum</mat-label>
+        <input matInput type="number" min="0" formControlName="maxAmount" />
+        <span matTextSuffix>{{ currency }}</span>
+      </mat-form-field>
+    </form>
+  </app-section-card>
+
+  <app-section-card [staggerIndex]="1">
+    <app-claim-table
+      [page]="claims.value()"
+      [pageRequest]="pageRequest()"
+      [loading]="claims.isLoading()"
+      emptyMessage="Aucun sinistre ne correspond aux filtres"
+      (pageRequestChange)="changePage($event)"
+    />
+  </app-section-card>
+</div>

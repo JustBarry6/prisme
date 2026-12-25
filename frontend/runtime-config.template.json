@@ -1,0 +1,20 @@
+{
+  "apiBaseUrl": "/api/v1",
+  "currency": "${CURRENCY}",
+  "auth": {
+    "issuer": "${OIDC_ISSUER_URI}",
+    "clientId": "${OIDC_CLIENT_ID}",
+    "scope": "openid profile email"
+  },
+  "assistant": {
+    "pollIntervalMs": 3000
+  },
+  "documents": {
+    "acceptedContentTypes": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+    ],
+    "maxFileSizeBytes": 10485760
+  }
+}

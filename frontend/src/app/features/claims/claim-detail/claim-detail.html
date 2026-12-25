@@ -1,0 +1,35 @@
+<a mat-button [routerLink]="backLink()" class="back">
+  <mat-icon>arrow_back</mat-icon>
+  Retour aux sinistres
+</a>
+
+@if (store.claim.value(); as claim) {
+  <app-page-header
+    icon="shield"
+    [eyebrow]="claim.claimNumber"
+    [title]="(claim.type | claimTypeLabel) + ' · ' + (claim.claimedAmount | money)"
+    [subtitle]="'Déclaré le ' + (claim.submittedAt | date: 'medium')"
+  />
+} @else if (store.claim.isLoading()) {
+  <app-loading-state [lines]="2" />
+}
+
+<nav mat-tab-nav-bar [tabPanel]="tabPanel" class="tabs" aria-label="Rubriques du sinistre">
+  @for (tab of tabs(); track tab.path) {
+    <a
+      mat-tab-link
+      [routerLink]="tab.path"
+      routerLinkActive
+      #link="routerLinkActive"
+      [active]="link.isActive"
+    >
+      <mat-icon class="tab-icon" aria-hidden="true">{{ tab.icon }}</mat-icon>
+      {{ tab.label }}
+    </a>
+  }
+</nav>
+<mat-tab-nav-panel #tabPanel>
+  <div class="tab-content">
+    <router-outlet />
+  </div>
+</mat-tab-nav-panel>

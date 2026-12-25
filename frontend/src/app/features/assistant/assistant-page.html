@@ -1,0 +1,127 @@
+@if (analysis.isLoading() && !analysis.hasValue()) {
+  <app-loading-state [lines]="4" />
+} @else {
+  @let current = analysis.value();
+  <div class="stack">
+    <app-section-card
+      icon="auto_awesome"
+      title="Assistant"
+      subtitle="Résume le sinistre et ses documents. La décision vous revient toujours."
+    >
+      @if (!current || current.status === 'FAILED' || current.status === 'DISMISSED') {
+        <button
+          sectionActions
+          mat-flat-button
+          type="button"
+          [disabled]="busy()"
+          (click)="requestAnalysis()"
+        >
+          <mat-icon>auto_awesome</mat-icon>
+          {{ current ? 'Relancer l’analyse' : 'Analyser le sinistre' }}
+        </button>
+      }
+
+      @if (!current) {
+        <app-empty-state
+          icon="psychology"
+          message="Aucune analyse pour le moment. L’assistant lit le sinistre et ses documents PDF, puis propose des données clés et une catégorie."
+        />
+      } @else {
+        @switch (current.status) {
+          @case ('PENDING') {
+            <div class="thinking enter-fade" role="status">
+              <span class="orb" aria-hidden="true"></span>
+              <div>
+                <p class="title">Analyse du sinistre en cours…</p>
+                <p class="hint">Cela peut prendre un moment avec un modèle local.</p>
+              </div>
+            </div>
+          }
+          @case ('FAILED') {
+            <div class="banner error enter-fade" role="alert">
+              <mat-icon aria-hidden="true">error</mat-icon>
+              <span>L’analyse a échoué : {{ current.failureReason }}</span>
+            </div>
+          }
+          @default {
+            <div class="result enter-rise">
+              @if (current.status !== 'COMPLETED') {
+                <div class="banner enter-fade" [class.accepted]="current.status === 'ACCEPTED'">
+                  <mat-icon aria-hidden="true">
+                    {{ current.status === 'ACCEPTED' ? 'task_alt' : 'do_not_disturb_on' }}
+                  </mat-icon>
+                  @if (current.status === 'ACCEPTED' && current.acceptedCategory) {
+                    <span>Acceptée, catégorie confirmée :</span>
+                    <app-claim-type-badge [type]="current.acceptedCategory" />
+                  } @else {
+                    <span>Cette suggestion a été écartée.</span>
+                  }
+                </div>
+              }
+
+              <p class="summary">{{ current.summary }}</p>
+
+              <app-detail-list>
+                <app-detail-item label="Date du sinistre">
+                  {{
+                    current.extractedIncidentDate
+                      ? (current.extractedIncidentDate | date: 'longDate')
+                      : 'Non trouvé'
+                  }}
+                </app-detail-item>
+                <app-detail-item label="Montant dans les documents">
+                  {{
+                    current.extractedAmount !== null
+                      ? (current.extractedAmount | number: '1.2-2')
+                      : 'Non trouvé'
+                  }}
+                </app-detail-item>
+                <app-detail-item label="Dommage">
+                  {{ current.extractedDamageType ?? 'Non trouvé' }}
+                </app-detail-item>
+                <app-detail-item label="Catégorie suggérée">
+                  @if (current.suggestedCategory) {
+                    <app-claim-type-badge [type]="current.suggestedCategory" />
+                  } @else {
+                    Aucune suggestion
+                  }
+                </app-detail-item>
+              </app-detail-list>
+
+              <p class="model">
+                Généré par {{ current.modelName ?? 'l’assistant' }} le
+                {{ current.completedAt | date: 'medium' }}
+              </p>
+            </div>
+          }
+        }
+      }
+    </app-section-card>
+
+    @if (current?.status === 'COMPLETED' && current; as completed) {
+      <app-section-card
+        icon="rule"
+        title="Votre décision"
+        subtitle="Confirmez ou corrigez la catégorie. Rien n’est modifié tant que vous n’avez pas accepté."
+        [staggerIndex]="1"
+      >
+        <app-claim-type-picker [formControl]="category" aria-label="Catégorie du sinistre" />
+        <div class="actions-end decision">
+          <button mat-button type="button" [disabled]="busy()" (click)="dismiss(completed)">
+            <mat-icon>close</mat-icon>
+            Écarter
+          </button>
+          <button
+            mat-flat-button
+            type="button"
+            [disabled]="busy() || !category.value"
+            (click)="accept(completed)"
+          >
+            <mat-icon>check</mat-icon>
+            Accepter la catégorie
+          </button>
+        </div>
+      </app-section-card>
+    }
+  </div>
+}

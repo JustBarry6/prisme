@@ -1,0 +1,147 @@
+<app-page-header
+  icon="add_circle"
+  title="Déclarer un sinistre"
+  subtitle="Dites-nous ce qui s’est passé. Vous pourrez ajouter des photos et des documents juste après l’envoi."
+/>
+
+<app-section-card>
+  <mat-stepper linear orientation="vertical">
+    <mat-step [stepControl]="policyStep" label="Contrat et type de sinistre">
+      <form [formGroup]="policyStep" class="step">
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Numéro de contrat</mat-label>
+            <input matInput formControlName="policyNumber" placeholder="POL-12345678" required />
+            <mat-hint>Tel qu’indiqué sur votre contrat d’assurance</mat-hint>
+            @if (policyStep.controls.policyNumber.hasError('pattern')) {
+              <mat-error>Utilisez le format POL-12345678</mat-error>
+            } @else {
+              <mat-error>Le numéro de contrat est obligatoire</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <span class="field-label" id="claim-type-label">Type de sinistre</span>
+        <app-claim-type-picker formControlName="type" aria-labelledby="claim-type-label" />
+        @if (policyStep.controls.type.touched && policyStep.controls.type.invalid) {
+          <mat-error class="picker-error">Choisissez le type de sinistre</mat-error>
+        }
+        <div class="actions-end">
+          <button mat-flat-button matStepperNext type="button">Suivant</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="incidentStep" label="Date et lieu">
+      <form [formGroup]="incidentStep" class="step">
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Date du sinistre</mat-label>
+            <input
+              matInput
+              [matDatepicker]="incidentDatePicker"
+              [max]="today"
+              formControlName="incidentDate"
+              required
+            />
+            <mat-datepicker-toggle matIconSuffix [for]="incidentDatePicker" />
+            <mat-datepicker #incidentDatePicker />
+            <mat-error>Saisissez une date qui n’est pas dans le futur</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Numéro et rue</mat-label>
+            <input matInput formControlName="street" autocomplete="street-address" />
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Code postal</mat-label>
+            <input matInput formControlName="postalCode" autocomplete="postal-code" required />
+            <mat-error>Le code postal est obligatoire</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Ville</mat-label>
+            <input matInput formControlName="city" autocomplete="address-level2" required />
+            <mat-error>La ville est obligatoire</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Code pays</mat-label>
+            <input matInput formControlName="country" maxlength="2" required />
+            <mat-error>Code pays à deux lettres, par exemple FR</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="actions-end">
+          <button mat-button matStepperPrevious type="button">Retour</button>
+          <button mat-flat-button matStepperNext type="button">Suivant</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="damageStep" label="Dommages">
+      <form [formGroup]="damageStep" class="step">
+        <mat-form-field class="full-width">
+          <mat-label>Que s’est-il passé ?</mat-label>
+          <textarea
+            matInput
+            formControlName="description"
+            rows="6"
+            [maxlength]="descriptionMaxLength"
+            required
+          ></textarea>
+          <mat-hint align="end">
+            {{ damageStep.controls.description.value.length }} / {{ descriptionMaxLength }}
+          </mat-hint>
+          <mat-error>Décrivez les dommages</mat-error>
+        </mat-form-field>
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Montant estimé des dommages</mat-label>
+            <input
+              matInput
+              type="number"
+              formControlName="claimedAmount"
+              [min]="minAmount"
+              required
+            />
+            <span matTextSuffix>{{ currency }}</span>
+            <mat-error>Saisissez un montant supérieur à zéro</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="actions-end">
+          <button mat-button matStepperPrevious type="button">Retour</button>
+          <button mat-flat-button matStepperNext type="button">Suivant</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <mat-step label="Vérification et envoi">
+      <app-detail-list class="step">
+        <app-detail-item label="Numéro de contrat">
+          {{ policyStep.controls.policyNumber.value }}
+        </app-detail-item>
+        <app-detail-item label="Type de sinistre">
+          {{ policyStep.controls.type.value | claimTypeLabel }}
+        </app-detail-item>
+        <app-detail-item label="Date du sinistre">
+          {{ incidentStep.controls.incidentDate.value | date: 'mediumDate' }}
+        </app-detail-item>
+        <app-detail-item label="Lieu">
+          {{ incidentStep.controls.street.value }} {{ incidentStep.controls.postalCode.value }}
+          {{ incidentStep.controls.city.value }}, {{ incidentStep.controls.country.value }}
+        </app-detail-item>
+        <app-detail-item label="Montant estimé">
+          {{ damageStep.controls.claimedAmount.value | currency: currency }}
+        </app-detail-item>
+        <app-detail-item label="Description" [wide]="true">
+          {{ damageStep.controls.description.value }}
+        </app-detail-item>
+      </app-detail-list>
+      <div class="actions-end">
+        <button mat-button matStepperPrevious type="button">Retour</button>
+        <button mat-flat-button type="button" [disabled]="submitting()" (click)="submit()">
+          <mat-icon>send</mat-icon>
+          Envoyer la déclaration
+        </button>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</app-section-card>

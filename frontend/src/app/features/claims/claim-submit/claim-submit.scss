@@ -1,0 +1,17 @@
+.step {
+  display: block;
+  padding-block: var(--space-2) var(--space-4);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-large);
+}
+
+.picker-error {
+  display: block;
+  margin-top: var(--space-2);
+  font: var(--mat-sys-body-small);
+}
