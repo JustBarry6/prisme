@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 
-export type KpiTone = 'primary' | 'secondary' | 'tertiary' | 'neutral';
+/** The primary tile is the one figure of a group that stands out. */
+export type KpiTone = 'primary' | 'neutral';
 
 /** Key figure tile: icon, value and label. */
 @Component({
@@ -25,48 +26,40 @@ export type KpiTone = 'primary' | 'secondary' | 'tertiary' | 'neutral';
   `,
   styles: `
     :host {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: var(--space-1);
-      padding: var(--space-5);
+      padding: var(--space-5) var(--space-6);
       border-radius: var(--radius-lg);
-      background: var(--mat-sys-surface);
       border: 1px solid var(--mat-sys-outline-variant);
-      box-shadow: var(--shadow-rest);
-      --tone-container: var(--mat-sys-primary-container);
-      --tone-on-container: var(--mat-sys-on-primary-container);
+      background: var(--tone-surface);
+      color: var(--tone-text);
+      --tone-surface: var(--mat-sys-surface);
+      --tone-text: var(--mat-sys-on-surface);
+      --tone-muted: var(--mat-sys-on-surface-variant);
     }
-    :host([data-tone='secondary']) {
-      --tone-container: var(--mat-sys-secondary-container);
-      --tone-on-container: var(--mat-sys-on-secondary-container);
-    }
-    :host([data-tone='tertiary']) {
-      --tone-container: var(--mat-sys-tertiary-container);
-      --tone-on-container: var(--mat-sys-on-tertiary-container);
-    }
-    :host([data-tone='neutral']) {
-      --tone-container: var(--mat-sys-surface-container-highest);
-      --tone-on-container: var(--mat-sys-on-surface);
+    :host([data-tone='primary']) {
+      --tone-surface: var(--mat-sys-primary);
+      --tone-text: var(--mat-sys-on-primary);
+      --tone-muted: var(--panel-text);
+      border-color: transparent;
     }
     .icon {
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      margin-bottom: var(--space-2);
-      border-radius: var(--radius-md);
-      background: var(--tone-container);
-      color: var(--tone-on-container);
+      position: absolute;
+      top: var(--space-5);
+      right: var(--space-5);
+      color: var(--tone-muted);
     }
     .value {
-      font: var(--mat-sys-display-small);
+      font: var(--mat-sys-display-medium);
       line-height: 1.1;
     }
     .label {
-      font: var(--mat-sys-title-small);
+      font: var(--mat-sys-title-medium);
     }
     .hint {
-      color: var(--mat-sys-on-surface-variant);
+      color: var(--tone-muted);
       font: var(--mat-sys-body-small);
     }
   `,
@@ -76,6 +69,6 @@ export class KpiCard {
   readonly label = input.required<string>();
   readonly value = input.required<string | number>();
   readonly hint = input<string>();
-  readonly tone = input<KpiTone>('primary');
+  readonly tone = input<KpiTone>('neutral');
   readonly staggerIndex = input(0);
 }

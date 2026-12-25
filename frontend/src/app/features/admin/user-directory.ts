@@ -25,7 +25,6 @@ import { UserAccount, UsersApi } from './data-access/users-api';
   ],
   template: `
     <app-page-header
-      icon="group"
       title="Utilisateurs"
       subtitle="Les comptes et les rôles sont gérés dans Keycloak ; cette page est en lecture seule."
     />
@@ -103,7 +102,7 @@ import { UserAccount, UsersApi } from './data-access/users-api';
       height: 44px;
       flex-shrink: 0;
       border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
+      background: var(--mat-sys-primary);
       color: var(--mat-sys-on-primary);
       font: var(--mat-sys-title-small);
     }

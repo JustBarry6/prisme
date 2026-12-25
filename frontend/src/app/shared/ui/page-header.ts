@@ -1,18 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
 
-/** Title row of a page with an icon badge; actions (buttons) are projected to the right. */
+/** Title row of a page; actions (buttons) are projected to the right. */
 @Component({
   selector: 'app-page-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatIcon],
   host: { class: 'enter-fade' },
   template: `
-    @if (icon()) {
-      <span class="badge" aria-hidden="true"
-        ><mat-icon>{{ icon() }}</mat-icon></span
-      >
-    }
     <div class="text">
       @if (eyebrow()) {
         <span class="eyebrow">{{ eyebrow() }}</span>
@@ -27,20 +20,10 @@ import { MatIcon } from '@angular/material/icon';
   styles: `
     :host {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       gap: var(--space-4);
       flex-wrap: wrap;
-      margin-bottom: var(--space-6);
-    }
-    .badge {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-lg);
-      color: var(--mat-sys-on-primary);
-      background: linear-gradient(135deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
-      box-shadow: var(--shadow-raised);
+      margin-bottom: var(--space-8);
     }
     .text {
       flex: 1;
@@ -53,12 +36,12 @@ import { MatIcon } from '@angular/material/icon';
     }
     h1 {
       margin: 0;
-      font: var(--mat-sys-headline-small);
+      font: var(--mat-sys-headline-large);
     }
     p {
       margin: var(--space-1) 0 0;
       color: var(--mat-sys-on-surface-variant);
-      font: var(--mat-sys-body-medium);
+      font: var(--mat-sys-body-large);
     }
     .actions {
       display: flex;
@@ -70,7 +53,6 @@ import { MatIcon } from '@angular/material/icon';
 export class PageHeader {
   readonly title = input.required<string>();
   readonly subtitle = input<string>();
-  readonly icon = input<string>();
   /** Small label above the title, for example the claim number. */
   readonly eyebrow = input<string>();
 }

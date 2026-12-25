@@ -4,30 +4,34 @@
   height: 100vh;
 }
 
-.toolbar {
-  gap: var(--space-2);
-  background: var(--mat-sys-surface-container);
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+// Material components inside the dark panel pick up these values through the system tokens
+.topbar,
+.sidenav {
+  --mat-sys-surface: var(--panel);
+  --mat-sys-on-surface: var(--panel-text);
+  --mat-sys-on-surface-variant: var(--panel-text);
+  --mat-sys-primary: #ffffff;
+  --mat-sys-secondary-container: color-mix(in srgb, #ffffff 16%, transparent);
+  --mat-sys-on-secondary-container: #ffffff;
+
+  background: var(--panel);
+  color: var(--panel-text);
+}
+
+.topbar {
+  gap: var(--space-3);
 }
 
 .logo {
-  color: var(--mat-sys-primary);
+  width: 40px;
+  flex-shrink: 0;
 }
 
 .product {
-  font: var(--mat-sys-title-medium);
-}
-
-.spacer {
-  flex: 1;
-}
-
-.roles {
-  display: flex;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  color: var(--mat-sys-on-surface-variant);
-  font: var(--mat-sys-label-medium);
+  color: #ffffff;
+  font: var(--mat-sys-headline-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .container {
@@ -36,7 +40,42 @@
 
 .sidenav {
   width: var(--sidenav-width);
-  border-right: 1px solid var(--mat-sys-outline-variant);
+  border-right: 0;
+  border-radius: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-6) var(--space-3) var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) var(--space-8);
+}
+
+nav {
+  flex: 1;
+}
+
+.account {
+  justify-content: flex-start;
+  height: auto;
+  min-height: 48px;
+  text-align: left;
+}
+
+.roles {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-medium);
 }
 
 .content {

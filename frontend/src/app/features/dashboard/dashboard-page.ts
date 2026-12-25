@@ -26,11 +26,7 @@ import { TypeBreakdown } from './ui/type-breakdown';
     TypeBreakdown,
   ],
   template: `
-    <app-page-header
-      icon="monitoring"
-      title="Tableau de bord"
-      subtitle="Chiffres clés de tous les sinistres"
-    >
+    <app-page-header title="Tableau de bord" subtitle="Chiffres clés de tous les sinistres">
       <button mat-stroked-button type="button" (click)="summary.reload()">
         <mat-icon>refresh</mat-icon>
         Actualiser
@@ -48,7 +44,7 @@ import { TypeBreakdown } from './ui/type-breakdown';
           <app-kpi-card
             icon="pending_actions"
             label="Sinistres ouverts"
-            tone="secondary"
+            tone="primary"
             hint="Ni payés ni refusés"
             [value]="report.openClaims"
             [staggerIndex]="1"
@@ -56,14 +52,12 @@ import { TypeBreakdown } from './ui/type-breakdown';
           <app-kpi-card
             icon="task_alt"
             label="Sinistres clos"
-            tone="tertiary"
             [value]="report.totalClaims - report.openClaims"
             [staggerIndex]="2"
           />
           <app-kpi-card
             icon="timer"
             label="Délai moyen de traitement"
-            tone="neutral"
             hint="De la déclaration au paiement ou au refus"
             [value]="averageProcessingTime()"
             [staggerIndex]="3"

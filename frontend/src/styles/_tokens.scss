@@ -15,7 +15,7 @@
   --radius-sm: var(--mat-sys-corner-small);
   --radius-md: var(--mat-sys-corner-medium);
   --radius-lg: var(--mat-sys-corner-large);
-  --radius-pill: var(--mat-sys-corner-full);
+  --radius-pill: 999px;
 
   // Elevation
   --shadow-rest: 0 1px 2px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
@@ -34,6 +34,10 @@
   --status-rejected-tint: #fbe3e1;
   --status-paid: #0b6f7a;
   --status-paid-tint: #d8f1f3;
+
+  // Dark navigation panel
+  --panel: #1d1650;
+  --panel-text: #d9d5f5;
 
   // Motion (Material 3 durations and easing curves)
   --motion-short: 150ms;

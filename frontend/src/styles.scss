@@ -8,11 +8,47 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$violet-palette,
+        primary: mat.$violet-palette,
+        tertiary: mat.$cyan-palette,
       ),
-      typography: Roboto,
+      typography: (
+        brand-family: "'Familjen Grotesk', sans-serif",
+        plain-family: "'Hanken Grotesk', sans-serif",
+      ),
       density: 0,
+    )
+  );
+
+  // PRISME identity: deep indigo on warm neutrals, squared corners. The generated palettes only fill the gaps.
+  @include mat.theme-overrides(
+    (
+      primary: #2c1f8a,
+      on-primary: #ffffff,
+      primary-container: #e4e1fa,
+      on-primary-container: #1a1158,
+      secondary: #5a5675,
+      secondary-container: #eae8f3,
+      on-secondary-container: #262240,
+      tertiary: #0b6f7a,
+      tertiary-container: #d8f1f3,
+      on-tertiary-container: #07363c,
+      background: #f4f3ef,
+      on-background: #17142b,
+      surface: #ffffff,
+      surface-container-lowest: #ffffff,
+      surface-container-low: #faf9f6,
+      surface-container: #f4f3ef,
+      surface-container-high: #ebeae5,
+      surface-container-highest: #e3e1da,
+      surface-variant: #eceaf2,
+      on-surface: #17142b,
+      on-surface-variant: #555168,
+      outline: #7d798f,
+      outline-variant: #dcdae3,
+      corner-medium: 6px,
+      corner-large: 10px,
+      corner-extra-large: 14px,
+      corner-full: 8px,
     )
   );
 }
@@ -24,7 +60,7 @@ body {
 
 body {
   margin: 0;
-  background: var(--mat-sys-surface-container-lowest);
+  background: var(--mat-sys-background);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 }

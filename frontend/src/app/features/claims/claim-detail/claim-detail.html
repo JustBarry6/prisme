@@ -5,7 +5,6 @@
 
 @if (store.claim.value(); as claim) {
   <app-page-header
-    icon="shield"
     [eyebrow]="claim.claimNumber"
     [title]="(claim.type | claimTypeLabel) + ' · ' + (claim.claimedAmount | money)"
     [subtitle]="'Déclaré le ' + (claim.submittedAt | date: 'medium')"

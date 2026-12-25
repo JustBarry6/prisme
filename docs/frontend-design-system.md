@@ -6,20 +6,21 @@ One visual language for every screen. New screens are built from these pieces; v
 
 | Area | Source | Rule |
 |------|--------|------|
-| Color | Material 3 theme (`styles.scss`), system tokens `--mat-sys-*` | Only system tokens. |
+| Color | Material 3 theme with the PRISME overrides (`styles.scss`), system tokens `--mat-sys-*` | Deep indigo on warm neutrals. Only system tokens in components. |
 | Status colors | `--status-*` and `--status-*-tint` in `styles/_tokens.scss` | One color per claim status, the same in chips, journey and chart. Reserved for state, never decoration. |
-| Typography | Material 3 type scale (`var(--mat-sys-title-medium)` …) | No custom font sizes. |
+| Typography | Material 3 type scale (`var(--mat-sys-title-medium)` …) | Familjen Grotesk for headings, Hanken Grotesk for text. No custom font sizes. |
 | Spacing | `--space-1` … `--space-12` (4 px grid) in `styles/_tokens.scss` | Only spacing tokens for margins, paddings and gaps. |
 | Shape | `--radius-sm/md/lg/pill` | Cards `lg`, list items `md`, chips `pill`. |
 | Elevation | `--shadow-rest`, `--shadow-raised` | Raised only on hover or for emphasis. |
 | Motion | `--motion-short/medium/long`, Material easing curves, `styles/_motion.scss` | Enter animations via classes (`enter-rise`, `enter-scale`, `enter-fade`), staggered with `--stagger-index`. Route changes use the View Transitions API. Everything respects `prefers-reduced-motion`. |
+| Brand | `core/layout/prism-logo.ts`, `public/favicon.svg`, Keycloak theme in `infra/keycloak/themes/prisme` | The prism splits light into the status colors. |
 | Icons | Material Symbols Outlined | Decorative icons have `aria-hidden="true"`. |
 
 ## Building blocks (`src/app/shared/ui`)
 
 | Component | Use |
 |-----------|-----|
-| `app-page-header` | Title of every page: icon badge, optional eyebrow, subtitle, actions. |
+| `app-page-header` | Title of every page: optional eyebrow, subtitle, actions. |
 | `app-section-card` | Container of every page section, with optional icon, title and projected actions. |
 | `app-detail-list` / `app-detail-item` | Read only label/value data. |
 | `app-kpi-card` | Key figure tiles. |

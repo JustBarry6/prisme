@@ -16,7 +16,6 @@ import { ClaimTable } from '../ui/claim-table';
   imports: [MatButtonModule, MatIcon, RouterLink, PageHeader, SectionCard, ClaimTable],
   template: `
     <app-page-header
-      icon="folder_shared"
       title="Mes sinistres"
       subtitle="Suivez l’avancement de vos sinistres et ajoutez des documents."
     >

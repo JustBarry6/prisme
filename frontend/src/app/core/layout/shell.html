@@ -1,5 +1,5 @@
-<mat-toolbar class="toolbar">
-  @if (isHandset()) {
+@if (isHandset()) {
+  <mat-toolbar class="topbar">
     <button
       mat-icon-button
       (click)="sidenav.toggle()"
@@ -7,28 +7,10 @@
     >
       <mat-icon>menu</mat-icon>
     </button>
-  }
-  <mat-icon class="logo" aria-hidden="true">shield</mat-icon>
-  <span class="product">PRISME</span>
-  <span class="spacer"></span>
-  @if (currentUser.user(); as user) {
-    <button mat-button [matMenuTriggerFor]="userMenu" aria-label="Menu utilisateur">
-      <mat-icon>account_circle</mat-icon>
-      {{ user.displayName }}
-    </button>
-    <mat-menu #userMenu="matMenu">
-      <div class="roles">
-        @for (role of user.roles; track role) {
-          <span>{{ role | roleLabel }}</span>
-        }
-      </div>
-      <button mat-menu-item (click)="logout()">
-        <mat-icon>logout</mat-icon>
-        <span>Se déconnecter</span>
-      </button>
-    </mat-menu>
-  }
-</mat-toolbar>
+    <app-prism-logo class="logo" />
+    <span class="product">PRISME</span>
+  </mat-toolbar>
+}
 
 <mat-sidenav-container class="container">
   <mat-sidenav
@@ -37,24 +19,52 @@
     [opened]="!isHandset()"
     class="sidenav"
   >
-    <nav aria-label="Navigation principale">
-      <mat-nav-list>
-        @for (item of navigationItems(); track item.path) {
-          <a
-            mat-list-item
-            [routerLink]="item.path"
-            routerLinkActive
-            #link="routerLinkActive"
-            [routerLinkActiveOptions]="{ exact: true }"
-            [activated]="link.isActive"
-            (click)="isHandset() && sidenav.close()"
-          >
-            <mat-icon matListItemIcon aria-hidden="true">{{ item.icon }}</mat-icon>
-            <span matListItemTitle>{{ item.label }}</span>
-          </a>
-        }
-      </mat-nav-list>
-    </nav>
+    <div class="panel">
+      <div class="brand">
+        <app-prism-logo class="logo" />
+        <span class="product">PRISME</span>
+      </div>
+      <nav aria-label="Navigation principale">
+        <mat-nav-list>
+          @for (item of navigationItems(); track item.path) {
+            <a
+              mat-list-item
+              [routerLink]="item.path"
+              routerLinkActive
+              #link="routerLinkActive"
+              [routerLinkActiveOptions]="{ exact: true }"
+              [activated]="link.isActive"
+              (click)="isHandset() && sidenav.close()"
+            >
+              <mat-icon matListItemIcon aria-hidden="true">{{ item.icon }}</mat-icon>
+              <span matListItemTitle>{{ item.label }}</span>
+            </a>
+          }
+        </mat-nav-list>
+      </nav>
+      @if (currentUser.user(); as user) {
+        <button
+          mat-button
+          class="account"
+          [matMenuTriggerFor]="userMenu"
+          aria-label="Menu utilisateur"
+        >
+          <mat-icon>account_circle</mat-icon>
+          {{ user.displayName }}
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <div class="roles">
+            @for (role of user.roles; track role) {
+              <span>{{ role | roleLabel }}</span>
+            }
+          </div>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Se déconnecter</span>
+          </button>
+        </mat-menu>
+      }
+    </div>
   </mat-sidenav>
 
   <mat-sidenav-content>

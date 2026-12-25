@@ -13,8 +13,9 @@ import { RoleLabelPipe } from '@shared/ui/label.pipes';
 import { AuthSession } from '../auth/auth-session';
 import { CurrentUser } from '../auth/current-user';
 import { NAVIGATION_ITEMS } from './navigation';
+import { PrismLogo } from './prism-logo';
 
-/** Application frame: toolbar, role based navigation and the page content. */
+/** Application frame: navigation panel with the brand and the account, and the page content. */
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,6 +30,7 @@ import { NAVIGATION_ITEMS } from './navigation';
     MatButtonModule,
     MatIcon,
     RoleLabelPipe,
+    PrismLogo,
   ],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',

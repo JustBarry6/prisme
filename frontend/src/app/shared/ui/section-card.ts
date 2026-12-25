@@ -36,7 +36,6 @@ import { MatIcon } from '@angular/material/icon';
       border-radius: var(--radius-lg);
       background: var(--mat-sys-surface);
       border: 1px solid var(--mat-sys-outline-variant);
-      box-shadow: var(--shadow-rest);
     }
     header {
       display: flex;
@@ -46,19 +45,14 @@ import { MatIcon } from '@angular/material/icon';
     }
     .icon {
       display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      background: var(--mat-sys-primary-container);
-      color: var(--mat-sys-on-primary-container);
+      color: var(--mat-sys-primary);
     }
     .heading {
       flex: 1;
     }
     h2 {
       margin: 0;
-      font: var(--mat-sys-title-medium);
+      font: var(--mat-sys-title-large);
     }
     p {
       margin: var(--space-1) 0 0;
