@@ -52,7 +52,7 @@ export type KpiTone = 'primary' | 'neutral';
       color: var(--tone-muted);
     }
     .value {
-      font: var(--mat-sys-display-medium);
+      font: var(--mat-sys-display-small);
       line-height: 1.1;
     }
     .label {
