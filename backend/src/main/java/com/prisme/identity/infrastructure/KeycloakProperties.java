@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 /**
- * Connection to the Keycloak admin REST API, used to read the user directory.
+ * Connection to the Keycloak admin REST API, used to read and manage user accounts.
  *
  * @param baseUrl Keycloak base URL reachable from the backend
  * @param realm realm that holds the platform users

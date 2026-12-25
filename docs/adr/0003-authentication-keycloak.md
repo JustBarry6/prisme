@@ -16,7 +16,9 @@ Customers, handlers, senior handlers and administrators use the platform. Passwo
 - Authorization happens with **method security** (`@PreAuthorize`) next to the use cases, using constants from `SecurityExpressions`; ownership checks ("customers only see their own claims") are done in the application services.
 - Foreign resources return **404, not 403**, so identifiers of other customers' claims cannot be probed.
 - Other modules only see `CurrentUser`; they do not depend on Spring Security or JWT types.
-- The backend reads the user directory with its own **confidential client** (client credentials grant, minimal realm-management roles).
+- The backend reads and manages the user accounts with its own **confidential client** (client credentials grant, minimal realm-management roles). Administrators create accounts, change roles, reset passwords and disable accounts in PRISME; they never need the Keycloak console.
+- Passwords set by an administrator are generated, shown once and **temporary**: Keycloak asks for a new one at the next login. Role changes, resets and deactivations end the sessions of the user; an access token that was already issued stays valid until it expires (a few minutes).
+- Administrators cannot change their own account in PRISME, so an active administrator always remains.
 
 ## Consequences
 

@@ -82,7 +82,7 @@
     },
     {
       "clientId": "claims-admin-api",
-      "name": "Backend access to the user directory",
+      "name": "Backend access to the user accounts",
       "enabled": true,
       "publicClient": false,
       "protocol": "openid-connect",
@@ -101,7 +101,7 @@
     "realm-management": [
       {
         "client": "claims-admin-api",
-        "roles": ["view-users", "query-users", "view-realm"]
+        "roles": ["view-users", "query-users", "manage-users", "view-realm"]
       }
     ]
   },
@@ -111,7 +111,7 @@
       "enabled": true,
       "serviceAccountClientId": "claims-admin-api",
       "clientRoles": {
-        "realm-management": ["view-users", "query-users", "view-realm"]
+        "realm-management": ["view-users", "query-users", "manage-users", "view-realm"]
       }
     },
     {

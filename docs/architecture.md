@@ -23,7 +23,7 @@ flowchart LR
     admin --> frontend
     frontend -- "/api (JWT)" --> backend
     frontend -- "login (code flow + PKCE)" --> keycloak
-    backend -- "JWKS, user directory" --> keycloak
+    backend -- "JWKS, user accounts" --> keycloak
     backend --> db
     backend --> files
     backend -- "Spring AI" --> ollama
@@ -38,7 +38,7 @@ flowchart TB
     documents[documents<br/>upload, storage, text extraction]
     assistant[assistant<br/>AI summary & suggestions]
     reporting[reporting<br/>KPI read model]
-    identity[identity<br/>roles, current user, user directory]
+    identity[identity<br/>roles, current user, user accounts]
 
     claims -- "WorkflowLauncher (sync)" --> workflow
     workflow -. "ClaimStatusChangedEvent" .-> claims

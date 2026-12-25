@@ -15,6 +15,7 @@ Customers report claims and upload documents, claim handlers process them throug
 - **Dashboard** with key figures (open claims, average processing time) and claims by status and type.
 - **AI assistant** (Spring AI + local Ollama model): summary, extracted fields (date, amount, damage), suggested category. Suggestions are accepted or dismissed by the handler.
 - **French user interface**, the only language of the application (code, API and documentation are in English).
+- **Account management** for administrators: create accounts, change roles, reset passwords, disable and enable access, without opening Keycloak.
 - **Roles** `CUSTOMER`, `HANDLER`, `SENIOR_HANDLER`, `ADMIN` with Keycloak (OpenID Connect).
 
 ## Architecture
@@ -68,7 +69,7 @@ Demo users (password: `DEMO_USER_PASSWORD` from `.env`):
 | `claire.fontaine`, `karim.haddad`, `sophie.lemoine`, `mamadou.traore` | Customer | Report a claim and upload a PDF invoice |
 | `julien.mercier`, `thomas.garnier` | Handler | Process the claim, run the assistant |
 | `nadia.belkacem` | Senior handler | Approve claims above the threshold |
-| `abdoulaye.barry` | Administrator | Dashboard and user directory |
+| `abdoulaye.barry` | Administrator | Dashboard, create and manage accounts |
 
 Load example claims in every status (optional, all contracts and events are fictional):
 
