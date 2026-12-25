@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Login page: the prism on the left, the form on a white panel on the right. */
+:root {
+  --pf-v5-global--primary-color--100: #2c1f8a;
+  --pf-v5-global--primary-color--200: #1d1650;
+  --pf-v5-global--active-color--100: #2c1f8a;
+  --pf-v5-global--link--Color: #2c1f8a;
+  --pf-v5-global--FontFamily--text: 'Hanken Grotesk', sans-serif;
+  --pf-v5-global--FontFamily--heading: 'Familjen Grotesk', sans-serif;
+}
+
+body#keycloak-bg {
+  background: #1d1650 url('../img/prism.svg') left center / 56vw 100vh no-repeat;
+  color: #17142b;
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+body#keycloak-bg .pf-v5-c-login {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  background: none;
+}
+
+body#keycloak-bg .pf-v5-c-login__container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 44vw;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0 0 0 auto;
+  padding: 48px clamp(24px, 6vw, 112px);
+  box-sizing: border-box;
+  background: #fff;
+}
+
+body#keycloak-bg #kc-header {
+  margin: 0;
+  padding: 0;
+}
+
+body#keycloak-bg #kc-header-wrapper {
+  margin: 0;
+  padding: 0 0 48px;
+  /* The parent theme forces white here */
+  color: #2c1f8a !important;
+  font: 700 40px/1 'Familjen Grotesk', sans-serif;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+body#keycloak-bg .pf-v5-c-login__main {
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+body#keycloak-bg .pf-v5-c-login__main-header,
+body#keycloak-bg .pf-v5-c-login__main-body,
+body#keycloak-bg .pf-v5-c-login__main-footer {
+  padding-inline: 0;
+  border: 0;
+}
+
+body#keycloak-bg .pf-v5-c-login__main-header {
+  padding-top: 0;
+}
+
+body#keycloak-bg #kc-page-title {
+  font: 600 24px/1.25 'Familjen Grotesk', sans-serif;
+}
+
+body#keycloak-bg .pf-v5-c-form-control {
+  --pf-v5-c-form-control--FontSize: 16px;
+  min-height: 48px;
+  align-items: center;
+}
+
+/* The field itself shows the focus, not the input inside it */
+body#keycloak-bg .pf-v5-c-form-control:focus-within {
+  outline: 2px solid #2c1f8a;
+  outline-offset: 1px;
+}
+
+body#keycloak-bg .pf-v5-c-form-control > input {
+  height: 100%;
+  outline: none;
+}
+
+body#keycloak-bg .pf-v5-c-form-control::after {
+  border-block-end-color: #2c1f8a;
+}
+
+body#keycloak-bg .pf-v5-c-button.pf-m-primary {
+  min-height: 48px;
+  border-radius: 8px;
+  background: #2c1f8a;
+  font-weight: 600;
+}
+
+body#keycloak-bg .pf-v5-c-button.pf-m-primary:hover,
+body#keycloak-bg .pf-v5-c-button.pf-m-primary:focus {
+  background: #1d1650;
+}
+
+@media (max-width: 800px) {
+  body#keycloak-bg {
+    background-position: center top;
+    background-size: 100vw 200px;
+  }
+
+  body#keycloak-bg .pf-v5-c-login {
+    box-sizing: border-box;
+    padding-top: 200px;
+  }
+
+  body#keycloak-bg .pf-v5-c-login__container {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: calc(100vh - 200px);
+    padding-block: 32px;
+  }
+}

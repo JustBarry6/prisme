@@ -1,6 +1,7 @@
 {
   "realm": "prisme",
   "displayName": "PRISME",
+  "loginTheme": "prisme",
   "enabled": true,
   "internationalizationEnabled": true,
   "supportedLocales": ["fr"],

@@ -46,7 +46,8 @@ services:
     ports:
       - "${KEYCLOAK_PORT}:8080"
     volumes:
-      - ./infra/keycloak:/opt/keycloak/data/import:ro
+      - ./infra/keycloak/prisme-realm.json:/opt/keycloak/data/import/prisme-realm.json:ro
+      - ./infra/keycloak/themes/prisme:/opt/keycloak/themes/prisme:ro
     depends_on:
       postgres:
         condition: service_healthy
