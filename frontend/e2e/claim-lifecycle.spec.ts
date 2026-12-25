@@ -88,6 +88,23 @@ test('a rejection requires a reason', async ({ page }) => {
   await expect(page.getByText('Le contrat ne couvre pas ces dommages.')).toBeVisible();
 });
 
+test('cancelling a transition sends nothing', async ({ page }) => {
+  await signIn(page, 'customer');
+  const claimId = await reportClaim(page, '300');
+  await signOut(page);
+
+  let requests = 0;
+  page.on('request', (request) => {
+    requests += request.method() === 'POST' && request.url().endsWith('/transitions') ? 1 : 0;
+  });
+  await signIn(page, 'handler', `/claims/${claimId}/workflow`);
+  await page.getByRole('button', { name: 'Commencer l’examen' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Annuler' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('app-status-chip').first()).toHaveText(/Déclaré/);
+  expect(requests).toBe(0);
+});
+
 test('approvals above the threshold are reserved for senior handlers', async ({ page }) => {
   await signIn(page, 'customer');
   const claimId = await reportClaim(page, '25000');

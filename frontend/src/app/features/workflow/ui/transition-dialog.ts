@@ -77,7 +77,7 @@ export interface TransitionDialogData {
       </mat-form-field>
     </form>
     <div mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close type="button">Annuler</button>
+      <button mat-button [mat-dialog-close]="undefined" type="button">Annuler</button>
       <button
         mat-flat-button
         type="submit"
