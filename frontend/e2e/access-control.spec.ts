@@ -19,8 +19,8 @@ test('administrators see the user directory', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Utilisateurs' }).click();
   // The first directory request of a fresh backend also obtains a client credentials token from Keycloak
-  await expect(page.getByText('customer.demo', { exact: true })).toBeVisible({
+  await expect(page.getByText('claire.fontaine', { exact: true })).toBeVisible({
     timeout: FIRST_DIRECTORY_LOAD_TIMEOUT_MS,
   });
-  await expect(page.getByText('senior.demo', { exact: true })).toBeVisible();
+  await expect(page.getByText('nadia.belkacem', { exact: true })).toBeVisible();
 });

@@ -2,10 +2,10 @@ import { Page, expect } from '@playwright/test';
 
 /** Demo users imported with the Keycloak realm (infra/keycloak). */
 export const USERS = {
-  customer: 'customer.demo',
-  handler: 'handler.demo',
-  senior: 'senior.demo',
-  admin: 'admin.demo',
+  customer: 'claire.fontaine',
+  handler: 'julien.mercier',
+  senior: 'nadia.belkacem',
+  admin: 'abdoulaye.barry',
 } as const;
 
 /** Login round trip: Keycloak redirect, token exchange and loading of the user profile. */

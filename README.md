@@ -65,10 +65,16 @@ Demo users (password: `DEMO_USER_PASSWORD` from `.env`):
 
 | User | Role | Try |
 |---|---|---|
-| `customer.demo` | Customer | Report a claim and upload a PDF invoice |
-| `handler.demo` | Handler | Process the claim, run the assistant |
-| `senior.demo` | Senior handler | Approve claims above the threshold |
-| `admin.demo` | Administrator | Dashboard and user directory |
+| `claire.fontaine`, `karim.haddad`, `sophie.lemoine`, `mamadou.traore` | Customer | Report a claim and upload a PDF invoice |
+| `julien.mercier`, `thomas.garnier` | Handler | Process the claim, run the assistant |
+| `nadia.belkacem` | Senior handler | Approve claims above the threshold |
+| `abdoulaye.barry` | Administrator | Dashboard and user directory |
+
+Load example claims in every status (optional, all contracts and events are fictional):
+
+```bash
+docker compose --profile demo run --rm demo-data
+```
 
 ## Local development
 
@@ -92,6 +98,6 @@ cd frontend && npm ci && npm start                           # http://localhost:
 ```
 backend/     Spring Boot application (modules under src/main/java/com/prisme)
 frontend/    Angular application (core, shared, features) and Playwright tests (e2e/)
-infra/       Keycloak realm and database initialization
+infra/       Keycloak realm and theme, database initialization, example claims
 docs/        Architecture documentation and ADRs
 ```

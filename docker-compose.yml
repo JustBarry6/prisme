@@ -129,6 +129,27 @@ services:
       timeout: 5s
       retries: 5
 
+  demo-data:
+    # Optional one-shot job: docker compose --profile demo run --rm demo-data
+    image: postgres:18-alpine
+    profiles: ["demo"]
+    entrypoint: ["sh", "/demo/load-demo-data.sh"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      KEYCLOAK_DB_NAME: ${KEYCLOAK_DB_NAME}
+      KEYCLOAK_DB_USER: ${KEYCLOAK_DB_USER}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      CURRENCY: ${CURRENCY}
+    volumes:
+      - ./infra/demo:/demo:ro
+    depends_on:
+      # The backend creates the tables, Keycloak imports the users
+      backend:
+        condition: service_healthy
+    restart: "no"
+
 volumes:
   postgres-data:
   ollama-data:

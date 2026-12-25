@@ -115,44 +115,84 @@
       }
     },
     {
-      "username": "customer.demo",
+      "username": "claire.fontaine",
       "enabled": true,
       "emailVerified": true,
-      "firstName": "Démo",
-      "lastName": "Assuré",
-      "email": "customer.demo@example.com",
+      "firstName": "Claire",
+      "lastName": "Fontaine",
+      "email": "claire.fontaine@example.com",
       "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
       "realmRoles": ["CUSTOMER"]
     },
     {
-      "username": "handler.demo",
+      "username": "julien.mercier",
       "enabled": true,
       "emailVerified": true,
-      "firstName": "Démo",
-      "lastName": "Gestionnaire",
-      "email": "handler.demo@example.com",
+      "firstName": "Julien",
+      "lastName": "Mercier",
+      "email": "julien.mercier@example.com",
       "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
       "realmRoles": ["HANDLER"]
     },
     {
-      "username": "senior.demo",
+      "username": "nadia.belkacem",
       "enabled": true,
       "emailVerified": true,
-      "firstName": "Démo",
-      "lastName": "Gestionnaire senior",
-      "email": "senior.demo@example.com",
+      "firstName": "Nadia",
+      "lastName": "Belkacem",
+      "email": "nadia.belkacem@example.com",
       "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
       "realmRoles": ["SENIOR_HANDLER"]
     },
     {
-      "username": "admin.demo",
+      "username": "abdoulaye.barry",
       "enabled": true,
       "emailVerified": true,
-      "firstName": "Démo",
-      "lastName": "Administrateur",
-      "email": "admin.demo@example.com",
+      "firstName": "Abdoulaye",
+      "lastName": "Barry",
+      "email": "abdoulaye.barry@example.com",
       "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
       "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "karim.haddad",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Karim",
+      "lastName": "Haddad",
+      "email": "karim.haddad@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["CUSTOMER"]
+    },
+    {
+      "username": "sophie.lemoine",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sophie",
+      "lastName": "Lemoine",
+      "email": "sophie.lemoine@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["CUSTOMER"]
+    },
+    {
+      "username": "mamadou.traore",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Mamadou",
+      "lastName": "Traoré",
+      "email": "mamadou.traore@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["CUSTOMER"]
+    },
+    {
+      "username": "thomas.garnier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Thomas",
+      "lastName": "Garnier",
+      "email": "thomas.garnier@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["HANDLER"]
     }
   ]
 }
