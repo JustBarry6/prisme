@@ -1,0 +1,157 @@
+{
+  "realm": "prisme",
+  "displayName": "PRISME",
+  "enabled": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["fr"],
+  "defaultLocale": "fr",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "CUSTOMER",
+        "description": "Reports claims and follows their progress"
+      },
+      {
+        "name": "HANDLER",
+        "description": "Processes claims through the workflow"
+      },
+      {
+        "name": "SENIOR_HANDLER",
+        "description": "Handler who may approve claims above the approval threshold",
+        "composite": true,
+        "composites": {
+          "realm": ["HANDLER"]
+        }
+      },
+      {
+        "name": "ADMIN",
+        "description": "Manages the platform and its users"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "claims-frontend",
+      "name": "Application web PRISME",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["${FRONTEND_URL}/*"],
+      "webOrigins": ["${FRONTEND_URL}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${FRONTEND_URL}/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "claims-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "claims-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "claims-admin-api",
+      "name": "Backend access to the user directory",
+      "enabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_ADMIN_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": ["basic", "roles", "kc-admin-api"],
+      "optionalClientScopes": []
+    }
+  ],
+  "clientScopeMappings": {
+    "realm-management": [
+      {
+        "client": "claims-admin-api",
+        "roles": ["view-users", "query-users", "view-realm"]
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "service-account-claims-admin-api",
+      "enabled": true,
+      "serviceAccountClientId": "claims-admin-api",
+      "clientRoles": {
+        "realm-management": ["view-users", "query-users", "view-realm"]
+      }
+    },
+    {
+      "username": "customer.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Démo",
+      "lastName": "Assuré",
+      "email": "customer.demo@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["CUSTOMER"]
+    },
+    {
+      "username": "handler.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Démo",
+      "lastName": "Gestionnaire",
+      "email": "handler.demo@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["HANDLER"]
+    },
+    {
+      "username": "senior.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Démo",
+      "lastName": "Gestionnaire senior",
+      "email": "senior.demo@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["SENIOR_HANDLER"]
+    },
+    {
+      "username": "admin.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Démo",
+      "lastName": "Administrateur",
+      "email": "admin.demo@example.com",
+      "credentials": [{ "type": "password", "value": "${DEMO_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    }
+  ]
+}
