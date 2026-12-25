@@ -17,3 +17,8 @@ export const CLAIM_STATUS_LABELS: Record<ClaimStatus, string> = {
   REJECTED: 'Refusé',
   PAID: 'Payé',
 };
+
+/** Name of the design token with the color of a status (see styles/_tokens.scss). */
+export function statusColorToken(status: ClaimStatus): string {
+  return `--status-${status.toLowerCase().replaceAll('_', '-')}`;
+}

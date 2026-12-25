@@ -1,5 +1,5 @@
 // Design tokens: the only place where spacing, shape, elevation and motion values are defined.
-// Colors and typography come from the Material 3 theme (--mat-sys-*).
+// Colors and typography come from the Material 3 theme (--mat-sys-*), except the status colors below.
 :root {
   // Spacing scale (4px grid)
   --space-1: 4px;
@@ -20,6 +20,20 @@
   // Elevation
   --shadow-rest: 0 1px 2px color-mix(in srgb, var(--mat-sys-shadow) 12%, transparent);
   --shadow-raised: 0 8px 24px color-mix(in srgb, var(--mat-sys-shadow) 14%, transparent);
+
+  // Claim statuses: the spectrum of the prism. The strong color is readable as text on its tint and on white.
+  --status-submitted: #5b5f6b;
+  --status-submitted-tint: #e9eaee;
+  --status-in-review: #1d5fd0;
+  --status-in-review-tint: #e1ebfc;
+  --status-assessment: #7a35c9;
+  --status-assessment-tint: #efe4fb;
+  --status-approved: #1c7a3e;
+  --status-approved-tint: #def3e4;
+  --status-rejected: #b92727;
+  --status-rejected-tint: #fbe3e1;
+  --status-paid: #0b6f7a;
+  --status-paid-tint: #d8f1f3;
 
   // Motion (Material 3 durations and easing curves)
   --motion-short: 150ms;

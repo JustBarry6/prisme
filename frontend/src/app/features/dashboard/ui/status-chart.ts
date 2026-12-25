@@ -1,18 +1,31 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ChartConfiguration } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
-import { CLAIM_STATUS_LABELS, CLAIM_STATUSES, ClaimStatus } from '@shared/models/claim-status';
+import {
+  CLAIM_STATUS_LABELS,
+  CLAIM_STATUSES,
+  ClaimStatus,
+  statusColorToken,
+} from '@shared/models/claim-status';
 
-/** Reads a Material system token, so the chart follows the theme instead of using hard coded colors. */
+/**
+ * Resolves a design token to a plain color. The raw token can be an expression such as light-dark(), which a canvas
+ * cannot read and paints black, so the browser computes it on a temporary element.
+ */
 function themeColor(token: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  const probe = document.createElement('span');
+  probe.style.color = `var(${token})`;
+  document.body.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
 }
 
 const BAR_RADIUS_PX = 4;
 const MAX_BAR_THICKNESS_PX = 36;
 
 /**
- * Claims per status as a single series bar chart: one hue, no legend (the card title names the series),
+ * Claims per status as a bar chart: every bar has the color of its status chip, no legend (the axis names the bars),
  * recessive grid, values in a tooltip and in an accessible data table.
  */
 @Component({
@@ -103,8 +116,7 @@ export class StatusChart {
       {
         label: 'Sinistres',
         data: this.rows().map((row) => row.count),
-        backgroundColor: themeColor('--mat-sys-primary'),
-        hoverBackgroundColor: themeColor('--mat-sys-tertiary'),
+        backgroundColor: this.rows().map((row) => themeColor(statusColorToken(row.status))),
         borderRadius: { topLeft: BAR_RADIUS_PX, topRight: BAR_RADIUS_PX },
         borderSkipped: 'bottom',
         maxBarThickness: MAX_BAR_THICKNESS_PX,

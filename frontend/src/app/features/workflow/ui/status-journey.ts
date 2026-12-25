@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { CLAIM_STATUS_LABELS, ClaimStatus } from '@shared/models/claim-status';
+import { CLAIM_STATUS_LABELS, ClaimStatus, statusColorToken } from '@shared/models/claim-status';
 import { HAPPY_PATH } from '../data-access/workflow.model';
 
 type StepState = 'done' | 'current' | 'upcoming';
@@ -10,13 +10,14 @@ type StepState = 'done' | 'current' | 'upcoming';
   selector: 'app-status-journey',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatIcon],
-  host: { role: 'list', 'aria-label': 'Avancement du sinistre', '[class.rejected]': 'rejected()' },
+  host: { role: 'list', 'aria-label': 'Avancement du sinistre' },
   template: `
     @for (step of steps(); track step.status; let index = $index) {
       <div
         class="step enter-scale"
         role="listitem"
         [style.--stagger-index]="index"
+        [style.--step-color]="step.color"
         [attr.data-state]="step.state"
         [attr.aria-current]="step.state === 'current' ? 'step' : null"
       >
@@ -42,7 +43,7 @@ type StepState = 'done' | 'current' | 'upcoming';
       display: flex;
       gap: var(--space-2);
       overflow-x: auto;
-      padding-bottom: var(--space-2);
+      padding-block: var(--space-2);
     }
     .step {
       position: relative;
@@ -65,7 +66,7 @@ type StepState = 'done' | 'current' | 'upcoming';
       background: var(--mat-sys-outline-variant);
     }
     .step[data-state='done']::after {
-      background: var(--mat-sys-primary);
+      background: var(--step-color);
     }
     .marker {
       display: grid;
@@ -79,20 +80,14 @@ type StepState = 'done' | 'current' | 'upcoming';
       transition: all var(--motion-medium) var(--motion-standard);
     }
     .step[data-state='done'] .marker {
-      border-color: var(--mat-sys-primary);
-      background: var(--mat-sys-primary);
+      border-color: var(--step-color);
+      background: var(--step-color);
       color: var(--mat-sys-on-primary);
     }
     .step[data-state='current'] .marker {
-      border-color: var(--journey-accent);
-      color: var(--journey-accent);
-      box-shadow: 0 0 0 6px color-mix(in srgb, var(--journey-accent) 18%, transparent);
-    }
-    :host {
-      --journey-accent: var(--mat-sys-primary);
-    }
-    :host(.rejected) {
-      --journey-accent: var(--mat-sys-error);
+      border-color: var(--step-color);
+      color: var(--step-color);
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--step-color) 18%, transparent);
     }
     .marker mat-icon {
       font-size: 20px;
@@ -107,7 +102,7 @@ type StepState = 'done' | 'current' | 'upcoming';
       color: var(--mat-sys-on-surface-variant);
     }
     .step[data-state='current'] .label {
-      color: var(--journey-accent);
+      color: var(--step-color);
     }
   `,
 })
@@ -137,6 +132,11 @@ export class StatusJourney {
   });
 
   private step(status: ClaimStatus, state: StepState) {
-    return { status, state, label: CLAIM_STATUS_LABELS[status] };
+    return {
+      status,
+      state,
+      label: CLAIM_STATUS_LABELS[status],
+      color: `var(${statusColorToken(status)})`,
+    };
   }
 }

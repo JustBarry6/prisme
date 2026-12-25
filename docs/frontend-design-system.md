@@ -6,7 +6,8 @@ One visual language for every screen. New screens are built from these pieces; v
 
 | Area | Source | Rule |
 |------|--------|------|
-| Color | Material 3 theme (`styles.scss`), system tokens `--mat-sys-*` | Only system tokens. Status colors (`error`, containers) are reserved for state, never decoration. |
+| Color | Material 3 theme (`styles.scss`), system tokens `--mat-sys-*` | Only system tokens. |
+| Status colors | `--status-*` and `--status-*-tint` in `styles/_tokens.scss` | One color per claim status, the same in chips, journey and chart. Reserved for state, never decoration. |
 | Typography | Material 3 type scale (`var(--mat-sys-title-medium)` …) | No custom font sizes. |
 | Spacing | `--space-1` … `--space-12` (4 px grid) in `styles/_tokens.scss` | Only spacing tokens for margins, paddings and gaps. |
 | Shape | `--radius-sm/md/lg/pill` | Cards `lg`, list items `md`, chips `pill`. |

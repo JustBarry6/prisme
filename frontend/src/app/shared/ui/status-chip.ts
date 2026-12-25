@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { CLAIM_STATUS_LABELS, ClaimStatus } from '../models/claim-status';
+import { CLAIM_STATUS_LABELS, ClaimStatus, statusColorToken } from '../models/claim-status';
 
 /** Colored label for a claim status, used in lists and on the claim page. */
 @Component({
@@ -8,6 +8,8 @@ import { CLAIM_STATUS_LABELS, ClaimStatus } from '../models/claim-status';
   host: {
     class: 'status-chip',
     '[attr.data-status]': 'status()',
+    '[style.--status-foreground]': 'foreground()',
+    '[style.--status-background]': 'background()',
   },
   template: `<span class="dot" aria-hidden="true"></span>{{ label() }}`,
   styles: `
@@ -40,27 +42,11 @@ import { CLAIM_STATUS_LABELS, ClaimStatus } from '../models/claim-status';
         opacity: 0.35;
       }
     }
-    :host([data-status='SUBMITTED']) {
-      --status-background: var(--mat-sys-surface-container-highest);
-      --status-foreground: var(--mat-sys-on-surface);
-    }
-    :host([data-status='IN_REVIEW']),
-    :host([data-status='ASSESSMENT']) {
-      --status-background: var(--mat-sys-secondary-container);
-      --status-foreground: var(--mat-sys-on-secondary-container);
-    }
-    :host([data-status='APPROVED']),
-    :host([data-status='PAID']) {
-      --status-background: var(--mat-sys-primary-container);
-      --status-foreground: var(--mat-sys-on-primary-container);
-    }
-    :host([data-status='REJECTED']) {
-      --status-background: var(--mat-sys-error-container);
-      --status-foreground: var(--mat-sys-on-error-container);
-    }
   `,
 })
 export class StatusChip {
   readonly status = input.required<ClaimStatus>();
+  protected readonly foreground = computed(() => `var(${statusColorToken(this.status())})`);
+  protected readonly background = computed(() => `var(${statusColorToken(this.status())}-tint)`);
   protected readonly label = computed(() => CLAIM_STATUS_LABELS[this.status()]);
 }
