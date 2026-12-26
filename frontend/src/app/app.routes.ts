@@ -6,7 +6,7 @@ import { Shell } from './core/layout/shell';
 /**
  * Composition root of the features. Features never import each other: the claim page is assembled here from lazy
  * loaded child routes of the claims, workflow, documents and assistant features. Each loadChildren / loadComponent
- * entry is a natural boundary for a future micro frontend (see docs/migration-to-micro-frontends.md).
+ * entry is a natural boundary for a future micro frontend.
  */
 export const routes: Routes = [
   {

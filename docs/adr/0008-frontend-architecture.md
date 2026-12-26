@@ -14,7 +14,7 @@ The Angular application serves four roles with different screens. It should mirr
 - **State with Signals, HTTP with RxJS:** one API service per resource returns Observables; components hold state in signals and load data with `rxResource`. Route parameters are bound to component inputs.
 - **Standalone, OnPush, zoneless:** every component is standalone and uses `OnPush` (enforced by lint).
 - **Runtime configuration:** `config.json` is loaded before bootstrap and rendered from environment variables (dev script, container entrypoint), so one build runs in every environment.
-- **Design system:** Material 3 theme plus tokens for spacing, shape, elevation and motion (`src/styles`), see [frontend-design-system.md](../frontend-design-system.md).
+- **Design system:** Material 3 theme plus tokens for spacing, shape, elevation and motion (`src/styles`).
 
 ## Consequences
 

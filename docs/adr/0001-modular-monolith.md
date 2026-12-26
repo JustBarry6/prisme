@@ -21,7 +21,7 @@ The backend is one deployable Spring Boot application, structured as a **modular
 
 - Clear ownership and low coupling, while keeping the simplicity of one build, one deployment and local transactions.
 - Boundary violations fail the build instead of being discovered in code review.
-- Splitting a module into a service later is a mechanical change (see [migration-to-microservices.md](../migration-to-microservices.md)).
+- Splitting a module into a service later is a mechanical change.
 - The shared kernel must stay small; anything business specific belongs into a module.
 
 ## Alternatives considered
