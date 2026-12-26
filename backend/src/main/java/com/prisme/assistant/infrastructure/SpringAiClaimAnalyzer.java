@@ -9,6 +9,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.ChatClient.EntityParamSpec;
 import org.springframework.ai.chat.client.ResponseEntity;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.stereotype.Component;
@@ -35,12 +36,28 @@ class SpringAiClaimAnalyzer implements ClaimAnalyzer {
                 .system(systemPrompt)
                 .user(userMessage(input))
                 .call()
-                .responseEntity(AnalysisResult.class);
-        AnalysisResult result = Objects.requireNonNull(response.entity(), "The model returned no result");
+                // The provider enforces the JSON schema, small models do not reliably write valid JSON on their own
+                .responseEntity(AnalysisResult.class, EntityParamSpec::useProviderStructuredOutput);
+        AnalysisResult result = withoutUnfoundedAmount(
+                Objects.requireNonNull(response.entity(), "The model returned no result"), input);
         String model = response.response() == null
                 ? null
                 : response.response().getMetadata().getModel();
         return new AnalysisOutcome(result, model);
+    }
+
+    /**
+     * The answer format makes every field mandatory, otherwise small models skip some. The model writes 0 for an
+     * amount it did not find, and without a document there is no amount to find.
+     */
+    private static AnalysisResult withoutUnfoundedAmount(AnalysisResult result, AnalysisInput input) {
+        boolean found = !input.documents().isEmpty()
+                && result.amount() != null
+                && result.amount().signum() > 0;
+        return found
+                ? result
+                : new AnalysisResult(
+                        result.summary(), result.incidentDate(), null, result.damageType(), result.suggestedCategory());
     }
 
     /** Claim data and document texts are passed as clearly delimited data, never as instructions. */
@@ -66,6 +83,9 @@ class SpringAiClaimAnalyzer implements ClaimAnalyzer {
                 .append(claim.description())
                 .append('\n')
                 .append("</claim>\n");
+        if (input.documents().isEmpty()) {
+            message.append("No document is attached to this claim.\n");
+        }
         for (DocumentText document : input.documents()) {
             message.append("<document name=\"")
                     .append(document.fileName())
