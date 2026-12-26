@@ -1,104 +1,174 @@
-# PRISME
+<p align="center">
+  <img src="frontend/public/favicon.svg" width="88" alt="">
+</p>
 
-Insurance claims management ("Schadenmanagement") with a validated workflow and an AI assistant.
-Customers report claims and upload documents, claim handlers process them through a rule based workflow with a complete audit history, and an assistant summarizes claims and suggests key data. **The handler always takes the decision.**
+<h1 align="center">PRISME</h1>
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+<p align="center">
+  <b>De la déclaration au paiement : chaque sinistre suit un chemin clair, et chaque décision porte un nom.</b>
+</p>
 
-## Features
+<p align="center">
+  <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="État des contrôles automatiques"></a>
+</p>
 
-- **Claim reporting** in a multi step form with validation, followed by document upload (PDF, PNG, JPEG, drag and drop).
-- **Workflow** `SUBMITTED → IN_REVIEW → ASSESSMENT → APPROVED / REJECTED → PAID`, enforced by a state machine with business rules:
-  only handlers move claims, the assigned handler owns a claim, approvals above a configurable amount need a senior handler, rejections need a reason, payment only after approval.
-- **Audit history** of every status change (who, when, from, to, comment), append only in the database.
-- **Claim list** for handlers with server side pagination, sorting and filtering (status, type, submission date, amount).
-- **Dashboard** with key figures (open claims, average processing time) and claims by status and type.
-- **AI assistant** (Spring AI + local Ollama model): summary, extracted fields (date, amount, damage), suggested category. Suggestions are accepted or dismissed by the handler.
-- **French user interface**, the only language of the application (code, API and documentation are in English).
-- **Account management** for administrators: create accounts, change roles, reset passwords, disable and enable access, without opening Keycloak.
-- **Roles** `CUSTOMER`, `HANDLER`, `SENIOR_HANDLER`, `ADMIN` with Keycloak (OpenID Connect).
+![Tableau de bord de PRISME](docs/captures/tableau-de-bord.png)
 
-## Architecture
+Un prisme décompose la lumière en couleurs. PRISME fait la même chose avec un dossier d'assurance : il le décompose en étapes, et chaque étape a sa couleur, son responsable et ses règles.
 
-| | |
-|---|---|
-| Backend | Java 21, Spring Boot 4.2, **modular monolith** (Spring Modulith) with bounded contexts `claims`, `workflow`, `documents`, `assistant`, `reporting`, `identity`; hexagonal layering inside each module |
-| Persistence | PostgreSQL 18, one schema per module, Flyway, Spring Data JPA, constraints for every business invariant, UUIDv7 keys |
-| Integration | Domain events with a transactional outbox (Spring Modulith event publication registry) |
-| Security | OAuth2 resource server, Keycloak 26, method security, audience validation |
-| AI | Spring AI 2.1 with Ollama, provider replaceable by configuration, structured output |
-| Frontend | Angular 22 (standalone, zoneless, signals, `rxResource`), Angular Material 3, feature based structure with enforced boundaries, runtime configuration |
-| Tests | JUnit 5, Mockito, Testcontainers, Spring Modulith and ArchUnit architecture tests, Vitest, Playwright |
-| Delivery | Docker Compose with health checks, multi stage non-root images, GitHub Actions |
+⚪ Déclaré → 🔵 En examen → 🟣 En expertise → 🟢 Accepté → 🩵 Payé, avec 🔴 Refusé comme autre issue possible.
 
-- [Architecture overview with diagrams](docs/architecture.md)
-- [Architecture Decision Records](docs/adr)
-- [Frontend design system](docs/frontend-design-system.md)
-- [Splitting a module into a microservice](docs/migration-to-microservices.md)
-- [Splitting features into micro frontends](docs/migration-to-micro-frontends.md)
+L'assuré déclare son sinistre et le suit en ligne. Le gestionnaire l'instruit. Le gestionnaire senior tranche les gros montants. L'administrateur gère les accès.
 
-```mermaid
-flowchart LR
-    spa[Angular SPA] -- JWT --> api[Spring Boot modular monolith]
-    spa -- OIDC --> kc[Keycloak]
-    api --> pg[(PostgreSQL)]
-    api --> ai[Ollama]
-```
+## Essayer en trois commandes
 
-## Quick start
-
-Requirements: Docker Desktop. Every value (ports, URLs, secrets, threshold, currency) comes from `.env`.
+Il faut seulement [Docker Desktop](https://www.docker.com/products/docker-desktop/) et une copie de ce dépôt.
 
 ```bash
-cp .env.example .env          # adjust the passwords
-docker compose up -d --build  # first start downloads the language model, which takes a few minutes
-```
-
-Already running [Ollama](https://ollama.com) on your machine (faster with a GPU)? Set `OLLAMA_INTERNAL_URL=http://host.docker.internal:11434` in `.env`, pull the model with `ollama pull llama3.2:3b` and start everything except the `ollama` services.
-
-| Service | URL |
-|---|---|
-| Application | http://localhost:4200 |
-| API documentation (Swagger UI) | http://localhost:8080/swagger-ui.html |
-| Keycloak admin console | http://localhost:8180 |
-
-Demo users (password: `DEMO_USER_PASSWORD` from `.env`):
-
-| User | Role | Try |
-|---|---|---|
-| `claire.fontaine`, `karim.haddad`, `sophie.lemoine`, `mamadou.traore` | Customer | Report a claim and upload a PDF invoice |
-| `julien.mercier`, `thomas.garnier` | Handler | Process the claim, run the assistant |
-| `nadia.belkacem` | Senior handler | Approve claims above the threshold |
-| `abdoulaye.barry` | Administrator | Dashboard, create and manage accounts |
-
-Load example claims in every status (optional, all contracts and events are fictional):
-
-```bash
+cp .env.example .env
+docker compose up -d --build --wait postgres keycloak backend frontend
 docker compose --profile demo run --rm demo-data
 ```
 
-## Local development
+La première commande crée votre configuration : remplacez-y les mots de passe `change-me` avant de continuer. La deuxième démarre l'application. La troisième charge 16 sinistres fictifs, pour ne pas arriver devant un écran vide.
+
+Ouvrez ensuite **http://localhost:4200**. Tous les comptes de démonstration partagent le mot de passe `DEMO_USER_PASSWORD` de votre fichier `.env`.
+
+## Visite guidée : un incendie à 32 500 €
+
+Ce scénario utilise les sinistres d'exemple et montre l'essentiel en quelques minutes.
+
+1. **Le gestionnaire est bloqué.** Connectez-vous avec `julien.mercier` et ouvrez l'incendie à 32 500 €, en expertise. Dans l'onglet « Traitement », acceptez-le pour 30 000 € : PRISME refuse, car ce montant dépasse son plafond de 10 000 €.
+2. **La gestionnaire senior tranche.** Reconnectez-vous avec `nadia.belkacem` et accordez les 30 000 €. Le sinistre passe au vert.
+3. **L'assurée est au courant.** Avec `sophie.lemoine`, qui a déclaré cet incendie, retrouvez la décision, sa date et son auteur dans l'historique.
+4. **L'administrateur garde la main.** Avec `abdoulaye.barry`, regardez le tableau de bord, puis créez un compte dans « Utilisateurs ».
+
+![Traitement d'un sinistre, étape par étape](docs/captures/traitement.png)
+
+## Qui fait quoi
+
+| Profil | Comptes de démonstration | Dans PRISME |
+|---|---|---|
+| Assuré | `claire.fontaine`, `karim.haddad`, `sophie.lemoine`, `mamadou.traore` | Déclare un sinistre, joint des photos ou des PDF, suit l'avancement de ses propres dossiers |
+| Gestionnaire | `julien.mercier`, `thomas.garnier` | Filtre les sinistres, prend un dossier en charge, l'instruit, accepte ou refuse |
+| Gestionnaire senior | `nadia.belkacem` | Fait la même chose sans plafond et peut reprendre le dossier d'un collègue |
+| Administrateur | `abdoulaye.barry` | Consulte les chiffres, crée les comptes, change les rôles, réinitialise les mots de passe, coupe ou rétablit un accès |
+
+Sept types de sinistres sont prévus : dégât des eaux, accident auto, vol, incendie, tempête, responsabilité civile et autre.
+
+<details>
+<summary><b>Voir d'autres écrans</b></summary>
+
+**L'espace de l'assuré**
+
+![Liste des sinistres d'une assurée](docs/captures/espace-assure.png)
+
+**La gestion des comptes**
+
+![Page Utilisateurs de l'administrateur](docs/captures/comptes.png)
+
+**La connexion**
+
+![Page de connexion](docs/captures/connexion.png)
+
+</details>
+
+## Ce que PRISME refuse de faire
+
+Le cœur du projet tient dans ses refus. Ces règles sont vérifiées par le serveur, pas seulement par l'écran.
+
+- **Sauter une étape.** Un sinistre déclaré ne peut pas être payé directement.
+- **Refuser sans dire pourquoi.** Le motif est obligatoire, et l'assuré peut le lire.
+- **Accorder plus que demandé.** Le montant accordé ne dépasse jamais le montant réclamé.
+- **Laisser passer un gros montant.** Au-delà du plafond, réglable dans `.env`, il faut un gestionnaire senior.
+- **Mélanger les dossiers.** Pendant l'instruction, seul le gestionnaire attribué ou un senior peut agir.
+- **Réécrire l'histoire.** La base de données bloque toute modification ou suppression d'une ligne de l'historique.
+- **Montrer le dossier d'un autre.** Pour un assuré, le sinistre de quelqu'un d'autre est « introuvable », et non « interdit » : rien ne révèle qu'il existe.
+- **Croire un fichier sur parole.** Le type d'un document est reconnu à son contenu, pas à son extension.
+
+## L'assistant propose, le gestionnaire décide
+
+PRISME peut demander à un modèle de langage de résumer un sinistre et ses documents, d'en extraire la date, le montant et la nature des dommages, puis de suggérer une catégorie. Le gestionnaire valide ou écarte la proposition. L'assistant ne change jamais un statut et n'accorde jamais d'argent.
+
+Le modèle tourne avec [Ollama](https://ollama.com), sur votre machine : le contenu des dossiers n'est pas envoyé à un service extérieur. Comme tout modèle de ce type, il peut se tromper, d'où la validation humaine.
+
+L'assistant est facultatif. Pour l'activer, lancez cette commande, qui télécharge le modèle la première fois (environ 2 Go) :
 
 ```bash
-docker compose up -d postgres keycloak ollama ollama-model   # infrastructure only
-
-cd backend && ./mvnw spring-boot:run                         # reads ../.env
-cd frontend && npm ci && npm start                           # http://localhost:4200, proxies /api to the backend
+docker compose up -d ollama ollama-model
 ```
 
-| Command | What it does |
+## Sous le capot
+
+```mermaid
+flowchart TB
+    N([Navigateur]) --> F[Interface<br/>Angular 22]
+    F -- connexion --> K[Keycloak 26]
+    F -- API --> B
+    subgraph B[Serveur : Java 21, Spring Boot 4.2]
+        direction LR
+        A[assistant] --> D[documents]
+        A --> S
+        D --> S[claims<br/>déclaration]
+        S --> W[workflow<br/>étapes et règles]
+        W -. événements .-> S
+        S -. événements .-> R[reporting<br/>chiffres clés]
+        W -. événements .-> R
+        I[identity<br/>comptes et rôles]
+    end
+    B -- comptes --> K
+    B --> P[(PostgreSQL 18)]
+    B --> O[Ollama]
+```
+
+Le serveur est une seule application, découpée en six modules qui ne se parlent que par des interfaces et des événements déclarés. Des tests échouent si un module contourne ces frontières.
+
+| Question | Réponse retenue |
 |---|---|
-| `./mvnw verify` | Backend build, unit, architecture and Testcontainers tests, format check |
-| `./mvnw spotless:apply` | Format the backend code |
-| `npm test` | Frontend unit tests (Vitest) |
-| `npm run lint` | ESLint incl. feature boundary rules |
-| `npm run e2e` | Playwright end-to-end tests against the running stack |
+| Pourquoi une seule application ? | Un seul déploiement à gérer, avec des modules assez séparés pour en extraire un plus tard |
+| Où vivent les règles métier ? | Une classe par règle, dans [`workflow/domain/rules`](backend/src/main/java/com/prisme/workflow/domain/rules) |
+| Comment ne perdre aucun événement ? | Il est enregistré dans la même transaction que le changement, puis distribué |
+| Qui garde les mots de passe ? | Keycloak. PRISME ne les enregistre jamais |
+| Comment les données restent-elles cohérentes ? | Un schéma PostgreSQL par module, et des contraintes qui doublent les règles du code |
 
-## Repository layout
+## Modifier PRISME
 
+Pour travailler sur le code, il faut aussi Java 21 et Node.js 24. Laissez Docker gérer la base et la connexion, puis lancez le serveur et l'interface dans deux terminaux :
+
+```bash
+docker compose up -d --wait postgres keycloak
 ```
-backend/     Spring Boot application (modules under src/main/java/com/prisme)
-frontend/    Angular application (core, shared, features) and Playwright tests (e2e/)
-infra/       Keycloak realm and theme, database initialization, example claims
-docs/        Architecture documentation and ADRs
+
+```bash
+cd backend
+./mvnw spring-boot:run
 ```
+
+```bash
+cd frontend
+npm ci
+npm start
+```
+
+Sous Windows, remplacez `./mvnw` par `.\mvnw.cmd`. Si l'application complète tourne déjà, arrêtez d'abord ses deux conteneurs avec `docker compose stop backend frontend`, car ils utilisent les mêmes ports.
+
+| Pour vérifier | Dans | Commande |
+|---|---|---|
+| Le serveur : règles, base réelle, frontières entre modules, format | `backend` | `./mvnw verify` |
+| L'interface : tests, puis qualité du code | `frontend` | `npm test`, puis `npm run lint` |
+| Les parcours complets dans un vrai navigateur, application démarrée | `frontend` | `npx playwright install chromium`, puis `npm run e2e` |
+
+GitHub relance ces vérifications à chaque envoi sur `main`, à partir d'une installation neuve.
+
+| Adresse | Contenu |
+|---|---|
+| http://localhost:4200 | PRISME |
+| http://localhost:8080/swagger-ui.html | Documentation interactive de l'API |
+| http://localhost:8180 | Console de Keycloak, inutile au quotidien |
+
+## Ce qui n'existe pas encore
+
+- Un assuré ne peut pas s'inscrire seul : l'administrateur crée son compte.
+- PRISME n'envoie ni e-mail ni SMS. L'assuré suit son dossier en se connectant.
+- « Payé » enregistre le paiement, mais aucun virement n'est déclenché.
+- La configuration fournie sert à la démonstration. Une mise en production demanderait au minimum HTTPS, des comptes sans mot de passe commun et des sauvegardes.
