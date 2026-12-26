@@ -1,13 +1,5 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  effect,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -64,12 +56,10 @@ export class AssistantPage {
     stream: ({ params }) => this.assistantApi.latest(params),
   });
 
-  protected readonly pending = computed(() => this.analysis.value()?.status === 'PENDING');
-
   constructor() {
-    // Poll while the model is working; stops as soon as the analysis is finished
+    // Poll while the model is working; every answer is a new value, so each one schedules the next request
     effect((onCleanup) => {
-      if (this.pending()) {
+      if (this.analysis.hasValue() && this.analysis.value()?.status === 'PENDING') {
         const timer = setTimeout(() => this.analysis.reload(), this.pollIntervalMs);
         onCleanup(() => clearTimeout(timer));
       }
