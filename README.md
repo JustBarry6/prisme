@@ -12,7 +12,13 @@
   <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="État des contrôles automatiques"></a>
 </p>
 
-![Tableau de bord de PRISME](docs/captures/tableau-de-bord.png)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=Ygusu3cHEaM"><img src="docs/captures/video-demo.png" width="800" alt="Voir la démonstration de PRISME en vidéo"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://www.youtube.com/watch?v=Ygusu3cHEaM">▶ Voir la démonstration en vidéo</a></b>
+</p>
 
 Un prisme décompose la lumière en couleurs. PRISME fait la même chose avec un dossier d'assurance : il le décompose en étapes, et chaque étape a sa couleur, son responsable et ses règles.
 
@@ -58,6 +64,10 @@ Sept types de sinistres sont prévus : dégât des eaux, accident auto, vol, inc
 
 <details>
 <summary><b>Voir d'autres écrans</b></summary>
+
+**Le tableau de bord**
+
+![Tableau de bord de PRISME](docs/captures/tableau-de-bord.png)
 
 **L'espace de l'assuré**
 
